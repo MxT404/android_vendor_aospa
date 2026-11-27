@@ -18,8 +18,11 @@ endif
 
 include $(BUILD_SYSTEM)/base_rules.mk
 
+veux_qcom_mountpoint_modules := vendor_bt_firmware_mountpoint vendor_dsp_mountpoint vendor_firmware_mnt_mountpoint
+ifeq ($(and $(filter veux,$(TARGET_DEVICE)),$(filter true,$(TARGET_FWK_SUPPORTS_FULL_VALUEADDS)),$(filter $(LOCAL_MODULE),$(veux_qcom_mountpoint_modules))),)
 $(LOCAL_SOONG_INSTALL_DIR):
 	@mkdir -p $@
+endif
 
 $(LOCAL_BUILT_MODULE): $(LOCAL_SOONG_INSTALL_DIR) $(LOCAL_ADDITIONAL_DEPENDENCIES)
 	@mkdir -p $(dir $@)
